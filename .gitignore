@@ -1,0 +1,42 @@
+# ---- Java / Maven ----
+target/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+.mvn/timing.properties
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+
+# ---- 日志与运行时 ----
+logs/
+*.log
+*.pid
+
+# ---- 本地配置（含密钥，禁止提交）----
+**/application-local.yml
+**/application-local.yaml
+*.local.env
+.env
+
+# ---- 前端 ----
+mall-admin-web/node_modules/
+mall-admin-web/dist/
+mall-admin-web/.vite/
+mall-admin-web/coverage/
+npm-debug.log*
+pnpm-debug.log*
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
