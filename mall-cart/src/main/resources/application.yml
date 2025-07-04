@@ -1,0 +1,24 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: mall-cart
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cloud:
+    nacos:
+      discovery:
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_ADDR:localhost:8848}
+
+mall:
+  # 未接入注册中心时，直接指定商品服务地址方便本地联调；
+  # 接入 Nacos 后把它留空，Feign 会按服务名 + 负载均衡寻址。
+  product-service-url: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+
+logging:
+  level:
+    com.xc.mall: debug
