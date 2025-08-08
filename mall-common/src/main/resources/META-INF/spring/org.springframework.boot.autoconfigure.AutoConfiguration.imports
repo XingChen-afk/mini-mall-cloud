@@ -1,1 +1,2 @@
 com.xc.mall.common.config.MallCommonAutoConfiguration
+com.xc.mall.common.config.MallWebAutoConfiguration
