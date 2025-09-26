@@ -13,7 +13,7 @@
 
     <groupId>com.xc.mall</groupId>
     <artifactId>mini-mall-cloud</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.1.0</version>
     <packaging>pom</packaging>
     <name>mini-mall-cloud</name>
     <description>电商微服务练习项目：用户 / 商品 / 购物车 / 订单</description>
