@@ -1,0 +1,59 @@
+### mini-mall-cloud 主流程示例
+### 配合 VS Code REST Client 或 IntelliJ HTTP Client 使用，从上到下依次执行。
+
+@gateway = http://localhost:8080
+
+### 1. 注册
+POST {{gateway}}/api/user/auth/register
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "demo123456",
+  "nickname": "演示账号"
+}
+
+### 2. 登录（执行后把返回的 token 填到下面的 @token）
+# @name login
+POST {{gateway}}/api/user/auth/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "demo123456"
+}
+
+@token = {{login.response.body.data.token}}
+
+### 3. 浏览商品（无需登录）
+GET {{gateway}}/api/product/products?pageNum=1&pageSize=10
+
+### 4. 查看商品详情
+GET {{gateway}}/api/product/products/1
+
+### 5. 加入购物车
+POST {{gateway}}/api/cart
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### 6. 查看购物车
+GET {{gateway}}/api/cart
+Authorization: Bearer {{token}}
+
+### 7. 下单（用购物车里勾选的商品）
+# @name createOrder
+POST {{gateway}}/api/order
+Authorization: Bearer {{token}}
+
+### 8. 支付
+POST {{gateway}}/api/order/{{createOrder.response.body.data.id}}/pay
+Authorization: Bearer {{token}}
+
+### 9. 我的订单
+GET {{gateway}}/api/order?pageNum=1&pageSize=10
+Authorization: Bearer {{token}}
