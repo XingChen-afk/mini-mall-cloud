@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:mall_user;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+    service-registry:
+      auto-registration:
+        enabled: false
+
+mall:
+  jwt:
+    secret: test-secret-key-which-is-definitely-long-enough-0123456789
+    expire-minutes: 30
