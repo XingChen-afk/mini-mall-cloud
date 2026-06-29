@@ -19,6 +19,7 @@
     <description>电商微服务练习项目：用户 / 商品 / 购物车 / 订单</description>
 
     <modules>
+        <module>mall-common</module>
     </modules>
 
     <properties>
