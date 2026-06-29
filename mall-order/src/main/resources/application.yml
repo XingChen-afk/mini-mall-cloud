@@ -1,0 +1,32 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: mall-order
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/mall_order?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  cloud:
+    nacos:
+      discovery:
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_ADDR:localhost:8848}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+mall:
+  # 未接入注册中心时直连下游服务，接入 Nacos 后留空走服务名寻址
+  cart-service-url: ${CART_SERVICE_URL:http://localhost:8083}
+  product-service-url: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+
+logging:
+  level:
+    com.xc.mall: debug
