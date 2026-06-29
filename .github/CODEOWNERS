@@ -1,0 +1,10 @@
+# 默认所有改动由仓库作者审阅
+*                   @wugaoyan
+
+# 各模块归属（目前都是我，后续有人加入再细分）
+/mall-gateway/      @wugaoyan
+/mall-user/         @wugaoyan
+/mall-product/      @wugaoyan
+/mall-cart/         @wugaoyan
+/mall-order/        @wugaoyan
+/mall-admin-web/    @wugaoyan
